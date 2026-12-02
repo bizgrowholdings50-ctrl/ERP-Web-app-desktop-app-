@@ -2,13 +2,19 @@
   "name": "bizgrow-erp",
   "version": "0.1.0",
   "private": true,
+  "description": "Business operations and ERP workspace for BizGrow Holdings",
+  "author": "BizGrow Holdings",
+  "main": "electron/main.mjs",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "desktop:dev": "electron .",
+    "desktop:build": "next build && node scripts/prepare-desktop.mjs && electron-builder --win nsis"
   },
   "dependencies": {
+    "lucide-react": "^1.80.0",
     "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0"
@@ -18,9 +24,33 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "electron": "^45.6.0",
+    "electron-builder": "^26.18.0",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
+  },
+  "build": {
+    "appId": "com.bizgrow.erp",
+    "productName": "BizGrow ERP",
+    "asar": true,
+    "asarUnpack": [
+      ".next/standalone/**",
+      "assets/bizgrow.ico"
+    ],
+    "directories": {
+      "output": "dist-electron"
+    },
+    "files": [
+      "electron/main.mjs",
+      "package.json",
+      "assets/bizgrow.ico",
+      ".next/standalone/**"
+    ],
+    "win": {
+      "icon": "assets/bizgrow.ico",
+      "target": "nsis"
+    }
   }
 }
